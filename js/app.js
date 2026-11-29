@@ -236,14 +236,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     5. Interactive Color Palette Picker & Live Mini-Preview
+     5. Expanded Color Palette Presets, Font Moods & Live Mini-Preview
      ========================================================================== */
   const presets = {
     emerald: { bg: '#0B0F19', secondary: '#111827', primary: '#10B981', accent: '#22D3EE' },
     ivory: { bg: '#FAF8F5', secondary: '#FFFFFF', primary: '#1C1917', accent: '#B45309' },
     navy: { bg: '#0A192F', secondary: '#112240', primary: '#EAB308', accent: '#38BDF8' },
-    purple: { bg: '#130E1F', secondary: '#1E1633', primary: '#A855F7', accent: '#F472B6' }
+    purple: { bg: '#130E1F', secondary: '#1E1633', primary: '#A855F7', accent: '#F472B6' },
+    sage: { bg: '#F2F5F3', secondary: '#FFFFFF', primary: '#2F5241', accent: '#6B9080' },
+    terracotta: { bg: '#FDF6F0', secondary: '#FFFBF7', primary: '#C2410C', accent: '#EA580C' },
+    crimson: { bg: '#111111', secondary: '#1C1917', primary: '#EF4444', accent: '#F59E0B' },
+    oceanic: { bg: '#082F49', secondary: '#0C4A6E', primary: '#38BDF8', accent: '#FDE68A' }
   };
+
+  const designVibe = document.getElementById('designVibe');
+  const fontPreference = document.getElementById('fontPreference');
+  const siteStructure = document.getElementById('siteStructure');
 
   const colorBg = document.getElementById('colorBg');
   const colorSecondary = document.getElementById('colorSecondary');
@@ -283,13 +291,27 @@ document.addEventListener('DOMContentLoaded', () => {
     hexPrimary.textContent = pri;
     hexAccent.textContent = acc;
 
+    const selectedFontOpt = fontPreference?.options[fontPreference.selectedIndex];
+    const headingFont = selectedFontOpt?.getAttribute('data-heading-font') || "'Plus Jakarta Sans', sans-serif";
+    const bodyFont = selectedFontOpt?.getAttribute('data-body-font') || "'Inter', sans-serif";
+
+    const vibeVal = designVibe?.value || '';
+    const isSwissOrBold = vibeVal.includes('Swiss') || vibeVal.includes('Bold');
+
     paletteLivePreview.style.backgroundColor = bg;
+    paletteLivePreview.style.borderRadius = isSwissOrBold ? '0.25rem' : '0.75rem';
     previewInnerCard.style.backgroundColor = sec;
+    previewInnerCard.style.borderRadius = isSwissOrBold ? '0.25rem' : '0.5rem';
+    previewBtn.style.borderRadius = isSwissOrBold ? '0.125rem' : '0.375rem';
+
     previewTag.style.color = acc;
     previewHeading.style.color = getContrastYIQ(sec);
+    previewHeading.style.fontFamily = headingFont;
     previewBody.style.color = getContrastYIQ(sec);
+    previewBody.style.fontFamily = bodyFont;
     previewBtn.style.backgroundColor = pri;
     previewBtn.style.color = getContrastYIQ(pri);
+    previewBtn.style.fontFamily = bodyFont;
 
     refreshGeminiPrompt();
   }
@@ -302,6 +324,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       updatePalettePreview();
     });
+  });
+
+  [designVibe, fontPreference, siteStructure].forEach((sel) => {
+    sel?.addEventListener('change', updatePalettePreview);
   });
 
   presetBtns.forEach((btn) => {
@@ -553,9 +579,9 @@ document.addEventListener('DOMContentLoaded', () => {
         domainSetupPlan: domainPlan.value
       },
       designAndLongevity: {
-        visualAesthetic: document.getElementById('designVibe').value,
-        typography: document.getElementById('fontPreference').value,
-        layoutStructure: document.getElementById('siteStructure').value,
+        visualAesthetic: designVibe.value,
+        typography: fontPreference.value,
+        layoutStructure: siteStructure.value,
         targetAudience: document.getElementById('targetAudience').value,
         primaryVisitorCta: document.getElementById('primaryCtaAction').value,
         seoKeywordsAndCity: document.getElementById('seoKeywords').value,
@@ -651,6 +677,7 @@ ${sectionLines}
   });
 
   evaluateLinkedInFailSafe();
+  updatePalettePreview();
   refreshGeminiPrompt();
 
   intakeForm.addEventListener('submit', () => {

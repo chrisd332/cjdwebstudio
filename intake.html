@@ -7,10 +7,10 @@
   <meta name="description" content="Complete your custom website or update brief for CJD Web Studio. Customize your color palette, typography, page sections, or fast-track with your LinkedIn profile." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Expanded Display, Editorial, Technical & Body Families -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@400;700&family=Lora:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -256,7 +256,7 @@
         </div>
 
         <!-- ================================================================
-             STEP 2: Design Style, Typography & Color Palette
+             STEP 2: Design Style, Typography & Color Palette (Expanded Options)
              ================================================================ -->
         <div class="space-y-6 pb-8 border-b border-slateborder">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -267,43 +267,53 @@
             <span class="text-xs text-slate-400">Shapes layout, fonts, and live preview</span>
           </div>
 
+          <!-- Expanded Style, Font Pairing & Layout Selectors -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label for="designVibe" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Visual Aesthetic Style</label>
+              <label for="designVibe" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Visual Aesthetic Style (8 Styles)</label>
               <select id="designVibe" name="Design_Aesthetic_Style"
                       class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
                 <option value="Modern Dark-Mode Tech / Executive">Modern Dark-Mode Tech / Executive</option>
                 <option value="Clean Bright & Minimalist Editorial">Clean Bright &amp; Minimalist Editorial</option>
                 <option value="Bold High-Contrast Local Business">Bold High-Contrast Local Business</option>
                 <option value="Luxury Boutique / Warm Neutral">Luxury Boutique / Warm Neutral</option>
+                <option value="Swiss Grid / Structured Modern">Swiss Grid / Structured Modern</option>
+                <option value="Warm Earthy / Organic & Botanical">Warm Earthy / Organic &amp; Botanical</option>
+                <option value="Sleek Neon / Creator & Media Studio">Sleek Neon / Creator &amp; Media Studio</option>
+                <option value="Classic Corporate / Trust & Authority">Classic Corporate / Trust &amp; Authority</option>
               </select>
             </div>
 
             <div>
-              <label for="fontPreference" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Typography / Font Mood</label>
+              <label for="fontPreference" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Typography / Font Mood (8 Pairings)</label>
               <select id="fontPreference" name="Typography_Preference"
                       class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
-                <option value="Modern Geometric Sans (Inter + Plus Jakarta Sans)">Modern Clean Sans (Tech &amp; Business)</option>
-                <option value="Editorial Serif + Sans (Playfair Display + Inter)">Editorial Serif + Sans (Luxury &amp; Law/Consulting)</option>
-                <option value="Technical & Developer (Space Grotesk + JetBrains Mono)">Technical &amp; Developer (Engineering &amp; Data)</option>
-                <option value="Bold Display Headlines (Montserrat + Open Sans)">Bold Display Headlines (Fitness, Trades &amp; Retail)</option>
+                <option value="Modern Geometric Sans (Inter + Plus Jakarta Sans)" data-heading-font="'Plus Jakarta Sans', sans-serif" data-body-font="'Inter', sans-serif">Modern Clean Sans (Plus Jakarta + Inter)</option>
+                <option value="Editorial Serif + Sans (Playfair Display + Inter)" data-heading-font="'Playfair Display', serif" data-body-font="'Inter', sans-serif">Editorial Serif + Sans (Playfair + Inter)</option>
+                <option value="Technical & Developer (Space Grotesk + JetBrains Mono)" data-heading-font="'Space Grotesk', sans-serif" data-body-font="'JetBrains Mono', monospace">Technical &amp; Developer (Space Grotesk + Mono)</option>
+                <option value="Bold Display Headlines (Montserrat + Open Sans)" data-heading-font="'Montserrat', sans-serif" data-body-font="'Open Sans', sans-serif">Bold Display Headlines (Montserrat + Open Sans)</option>
+                <option value="Refined Luxury Serif (Cormorant Garamond + DM Sans)" data-heading-font="'Cormorant Garamond', serif" data-body-font="'DM Sans', sans-serif">Refined Luxury Serif (Cormorant + DM Sans)</option>
+                <option value="Avant-Garde Brand Display (Syne + Plus Jakarta Sans)" data-heading-font="'Syne', sans-serif" data-body-font="'Plus Jakarta Sans', sans-serif">Avant-Garde Brand (Syne + Plus Jakarta)</option>
+                <option value="Warm Storytelling Serif (Lora + Work Sans)" data-heading-font="'Lora', serif" data-body-font="'Work Sans', sans-serif">Warm Storytelling Serif (Lora + Work Sans)</option>
+                <option value="Condensed Impact + Clean Body (Oswald + Lato)" data-heading-font="'Oswald', sans-serif" data-body-font="'Lato', sans-serif">Condensed Impact + Body (Oswald + Lato)</option>
               </select>
             </div>
 
             <div>
-              <label for="siteStructure" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Preferred Site Layout</label>
+              <label for="siteStructure" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Preferred Site Layout (4 Layouts)</label>
               <select id="siteStructure" name="Preferred_Layout_Structure"
                       class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
                 <option value="Single-Page Smooth Scroll (Fast & Recruiter-Friendly)">Single-Page Smooth Scroll</option>
                 <option value="Multi-Page Navigation (Home, About, Services, Contact)">Multi-Page Navigation (Separate Pages)</option>
                 <option value="Filterable Portfolio Grid + Case Study Modals">Filterable Portfolio Grid + Modals</option>
+                <option value="Split Hero + Editorial Case Study Feed">Split Hero + Editorial Feed</option>
               </select>
             </div>
           </div>
 
-          <!-- Curated Presets -->
+          <!-- 8 Curated Color Presets -->
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2.5">Quick-Select Curated Palettes</label>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2.5">Quick-Select Curated Palettes (8 Presets)</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="palettePresets">
               <button type="button" data-preset="emerald"
                       class="preset-btn active text-left p-3 rounded-xl bg-obsidian border-2 border-emerald-500 transition-all">
@@ -348,6 +358,50 @@
                 </div>
                 <div class="text-xs font-bold text-white">Modern Tech Purple</div>
               </button>
+
+              <button type="button" data-preset="sage"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#F2F5F3"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FFFFFF"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#2F5241"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#6B9080"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Nordic Sage &amp; Slate</div>
+              </button>
+
+              <button type="button" data-preset="terracotta"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FDF6F0"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FFFBF7"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#C2410C"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#EA580C"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Sunset Terracotta &amp; Cream</div>
+              </button>
+
+              <button type="button" data-preset="crimson"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#111111"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#1C1917"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#EF4444"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#F59E0B"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Crimson &amp; Obsidian Street</div>
+              </button>
+
+              <button type="button" data-preset="oceanic"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#082F49"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#0C4A6E"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#38BDF8"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FDE68A"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Oceanic Teal &amp; Sand</div>
+              </button>
             </div>
           </div>
 
@@ -390,12 +444,12 @@
             <!-- Live Mini Preview Card -->
             <div class="lg:col-span-5">
               <div id="paletteLivePreview" class="rounded-xl p-4 border border-slateborder transition-colors duration-200" style="background-color: #0B0F19;">
-                <div class="text-[10px] font-mono uppercase tracking-wider mb-2 opacity-75" id="previewTag" style="color: #22D3EE;">
-                  Live Palette Preview
+                <div class="text-[10px] font-mono uppercase tracking-wider mb-2 opacity-80" id="previewTag" style="color: #22D3EE;">
+                  Live Palette &amp; Font Preview
                 </div>
                 <div id="previewInnerCard" class="rounded-lg p-3.5 transition-colors duration-200" style="background-color: #111827;">
-                  <div id="previewHeading" class="font-display font-bold text-sm" style="color: #FFFFFF;">Your Brand Headline</div>
-                  <p id="previewBody" class="text-xs mt-1 opacity-80" style="color: #CBD5E1;">This card updates live as you adjust your swatches.</p>
+                  <div id="previewHeading" class="font-bold text-base" style="color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif;">Your Brand Headline</div>
+                  <p id="previewBody" class="text-xs mt-1 opacity-85 leading-relaxed" style="color: #CBD5E1; font-family: 'Inter', sans-serif;">This card updates live as you adjust your colors, style, and font mood.</p>
                   <span id="previewBtn" class="inline-block mt-3 px-3 py-1 rounded text-xs font-bold" style="background-color: #10B981; color: #0B0F19;">
                     Primary CTA Button
                   </span>
