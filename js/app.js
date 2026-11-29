@@ -1,17 +1,10 @@
 /**
- * CJD Web Studio — Main Interactive Controller
- * Handles:
- * 1. Mobile navigation drawer
- * 2. Portfolio category filtering
- * 3. Pricing card -> Intake form package auto-selection & smooth scroll
- * 4. Curated color palette presets + live HTML5 color swatch previewer
- * 5. Dynamic repeatable Website Section & per-section Image Upload builder
- * 6. Total upload size checker & downloadable JSON project brief backup
+ * CJD Web Studio — Unified Multi-Page Controller (index.html + intake.html)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
-     1. Mobile Navigation Toggle
+     1. Mobile Navigation Toggle (index.html)
      ========================================================================== */
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -29,109 +22,227 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     2. Interactive Portfolio Category Filtering
+     2. Interactive Portfolio Category Filtering (index.html)
      ========================================================================== */
   const filterButtons = document.querySelectorAll('.filter-btn');
   const portfolioCards = document.querySelectorAll('.portfolio-card');
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
+  if (filterButtons.length > 0 && portfolioCards.length > 0) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
 
-      // Update active button styling
-      filterButtons.forEach((b) => {
-        b.classList.remove('active', 'bg-emerald-500', 'text-obsidian');
-        b.classList.add('bg-slatecard', 'text-slate-300', 'border', 'border-slateborder');
-      });
-      btn.classList.add('active', 'bg-emerald-500', 'text-obsidian');
-      btn.classList.remove('bg-slatecard', 'text-slate-300', 'border', 'border-slateborder');
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-emerald-500', 'text-obsidian');
+          b.classList.add('bg-slatecard', 'text-slate-300', 'border', 'border-slateborder');
+        });
+        btn.classList.add('active', 'bg-emerald-500', 'text-obsidian');
+        btn.classList.remove('bg-slatecard', 'text-slate-300', 'border', 'border-slateborder');
 
-      // Filter cards
-      portfolioCards.forEach((card) => {
-        const categories = card.getAttribute('data-category') || '';
-        if (filter === 'all' || categories.includes(filter)) {
-          card.classList.remove('hidden-card');
-          card.classList.add('animate-section-in');
-        } else {
-          card.classList.add('hidden-card');
-          card.classList.remove('animate-section-in');
-        }
+        portfolioCards.forEach((card) => {
+          const categories = card.getAttribute('data-category') || '';
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden-card');
+            card.classList.add('animate-section-in');
+          } else {
+            card.classList.add('hidden-card');
+            card.classList.remove('animate-section-in');
+          }
+        });
       });
     });
-  });
+  }
 
   /* ==========================================================================
-     3. Sync Pricing & Portfolio CTA Buttons with Intake Form Package Dropdown
+     3. Dedicated Intake Wizard Logic (intake.html)
      ========================================================================== */
+  const intakeForm = document.getElementById('projectIntakeForm');
+  if (!intakeForm) return;
+
   const packageSelect = document.getElementById('packageSelect');
   const projectGoal = document.getElementById('projectGoal');
   const domainPlan = document.getElementById('domainPlan');
-  const intakeSection = document.getElementById('intake');
-  const selectPackageBtns = document.querySelectorAll('.select-package-btn');
+  const liveEstimatePrice = document.getElementById('liveEstimatePrice');
+  const liveEstimateNote = document.getElementById('liveEstimateNote');
 
-  selectPackageBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selectedPkg = btn.getAttribute('data-select-package');
-      if (packageSelect && selectedPkg) {
-        packageSelect.value = selectedPkg;
+  const urlPackageMap = {
+    tier1: 'Tier 1: Career & Resume Launchpad ($149)',
+    tier2: 'Tier 2: Small Business & Brand Starter ($349)',
+    tier3: 'Tier 3: Pro Showcase & Custom Web Build ($699+)',
+    update35: 'Update: Quick Content & Photo Refresh ($35)',
+    update50: 'Update: Section Addition & Layout Adjustment ($50)',
+    update70: 'Update: Feature & New Page Expansion ($70)'
+  };
 
-        // Smartly sync Project Goal & Domain defaults based on selected tier
-        if (selectedPkg.startsWith('Update:')) {
-          if (projectGoal) projectGoal.value = 'Update / Edit My Existing Website';
-          if (domainPlan) domainPlan.value = 'Existing live site (Requesting an update)';
-        } else if (selectedPkg.startsWith('Tier 1')) {
-          if (projectGoal) projectGoal.value = 'Interactive Resume / Job Search Portfolio';
-        } else {
-          if (projectGoal) projectGoal.value = 'Local Small Business Website';
-        }
+  function updateLiveEstimate() {
+    const selectedOpt = packageSelect.options[packageSelect.selectedIndex];
+    const basePrice = parseInt(selectedOpt?.getAttribute('data-price') || '349', 10);
+    const hasFreeDomain = selectedOpt?.getAttribute('data-free-domain') === 'true';
+
+    const domainOpt = domainPlan.options[domainPlan.selectedIndex];
+    const domainAddon = parseInt(domainOpt?.getAttribute('data-addon') || '0', 10);
+
+    const appliedDomainFee = hasFreeDomain ? 0 : domainAddon;
+    const total = basePrice + appliedDomainFee;
+    const isPlus = selectedOpt?.value.includes('699+');
+
+    liveEstimatePrice.textContent = `$${total}${isPlus ? '+' : ''}`;
+
+    if (selectedOpt?.value.startsWith('Update:')) {
+      liveEstimateNote.textContent = 'Flat-rate edit • 24–48 hr turnaround';
+    } else if (hasFreeDomain && domainAddon > 0) {
+      liveEstimateNote.textContent = 'Includes FREE Domain DNS Setup ($25 value)';
+    } else if (!hasFreeDomain && appliedDomainFee > 0) {
+      liveEstimateNote.textContent = `Includes $${basePrice} build + $${appliedDomainFee} DNS setup`;
+    } else {
+      liveEstimateNote.textContent = 'No monthly fees • 100% code ownership';
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const pkgParam = params.get('package');
+  if (pkgParam && urlPackageMap[pkgParam]) {
+    packageSelect.value = urlPackageMap[pkgParam];
+
+    if (pkgParam.startsWith('update')) {
+      projectGoal.value = 'Update / Edit My Existing Website';
+      domainPlan.value = 'Existing live site (Requesting an update)';
+    } else if (pkgParam === 'tier1') {
+      projectGoal.value = 'Interactive Resume / Job Search Portfolio';
+    } else {
+      projectGoal.value = 'Local Small Business Website';
+    }
+  }
+
+  packageSelect.addEventListener('change', () => {
+    updateLiveEstimate();
+    refreshGeminiPrompt();
+  });
+
+  domainPlan.addEventListener('change', () => {
+    updateLiveEstimate();
+    refreshGeminiPrompt();
+  });
+
+  updateLiveEstimate();
+
+  /* ==========================================================================
+     4. LinkedIn Fast-Track Toggle, Fail-Safe Detection & Sync
+     ========================================================================== */
+  const linkedinToggle = document.getElementById('linkedinAutoFillToggle');
+  const linkedinPanel = document.getElementById('linkedinFastTrackPanel');
+  const fastTrackLinkedInUrl = document.getElementById('fastTrackLinkedInUrl');
+  const fastTrackResumePdf = document.getElementById('fastTrackResumePdf');
+  const fastTrackPastedProfile = document.getElementById('fastTrackPastedProfile');
+  const linkedinFallbackStatus = document.getElementById('linkedinFallbackStatus');
+  const hiddenLinkedInFallback = document.getElementById('hiddenLinkedInFallback');
+  const socialLinkedIn = document.getElementById('socialLinkedIn');
+  const section1Content = document.getElementById('section1Content');
+  const sectionsHelperText = document.getElementById('sectionsHelperText');
+  const sectionRequiredMarks = document.querySelectorAll('.section-required-mark');
+
+  function evaluateLinkedInFailSafe() {
+    if (!linkedinToggle.checked) {
+      if (linkedinFallbackStatus) linkedinFallbackStatus.textContent = '';
+      if (hiddenLinkedInFallback) hiddenLinkedInFallback.value = 'Not Applicable';
+      return {
+        needsManualCheck: false,
+        statusMessage: 'Not Applicable'
+      };
+    }
+
+    const hasPastedText = Boolean(fastTrackPastedProfile.value.trim());
+    const hasUploadedDoc = Boolean(fastTrackResumePdf.files && fastTrackResumePdf.files.length > 0);
+    const hasSectionContent = Boolean(section1Content.value.trim());
+
+    if (hasPastedText || hasUploadedDoc || hasSectionContent) {
+      const sources = [];
+      if (hasPastedText) sources.push('Pasted LinkedIn text');
+      if (hasUploadedDoc) sources.push('Uploaded resume/PDF');
+      if (hasSectionContent) sources.push('Section #1 text');
+
+      const msg = `Backup data included (${sources.join(' + ')}) — low fallback risk.`;
+      if (linkedinFallbackStatus) {
+        linkedinFallbackStatus.textContent = msg;
+        linkedinFallbackStatus.className = 'mt-1.5 text-[11px] font-mono text-emerald-400';
+      }
+      if (hiddenLinkedInFallback) {
+        hiddenLinkedInFallback.value = `Backup Provided: ${sources.join(', ')}`;
       }
 
-      if (intakeSection) {
-        intakeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+      return {
+        needsManualCheck: false,
+        statusMessage: `Backup Provided: ${sources.join(', ')}`
+      };
+    }
+
+    const alertMsg = 'FAIL-SAFE ACTIVE: URL-only submission — Chris will be notified to manually copy the LinkedIn page if restricted.';
+    if (linkedinFallbackStatus) {
+      linkedinFallbackStatus.textContent = alertMsg;
+      linkedinFallbackStatus.className = 'mt-1.5 text-[11px] font-mono text-amber-300';
+    }
+    if (hiddenLinkedInFallback) {
+      hiddenLinkedInFallback.value = 'ACTION REQUIRED: LinkedIn URL only — manually open & copy profile if blocked/private.';
+    }
+
+    return {
+      needsManualCheck: true,
+      statusMessage: 'ACTION REQUIRED: LinkedIn URL only — manually open & copy profile if blocked/private.'
+    };
+  }
+
+  function syncLinkedInMode() {
+    const isEnabled = linkedinToggle.checked;
+
+    if (isEnabled) {
+      linkedinPanel.classList.remove('hidden');
+      fastTrackLinkedInUrl.setAttribute('required', 'required');
+      section1Content.removeAttribute('required');
+      section1Content.placeholder = 'Optional because LinkedIn Fast-Track is enabled—add any extra bio notes here if desired.';
+      sectionsHelperText.textContent = 'LinkedIn Fast-Track is active! If LinkedIn blocks automatic reading, I am automatically alerted to manually copy your profile.';
+      sectionRequiredMarks.forEach((mark) => mark.classList.add('hidden'));
+    } else {
+      linkedinPanel.classList.add('hidden');
+      fastTrackLinkedInUrl.removeAttribute('required');
+      section1Content.setAttribute('required', 'required');
+      section1Content.placeholder = 'Write the headline, bio, bullet points, or exact text changes you want displayed in this section...';
+      sectionsHelperText.textContent = 'Add every section you want built (or edited) and attach photos/logos directly to each section.';
+      sectionRequiredMarks.forEach((mark) => mark.classList.remove('hidden'));
+    }
+
+    evaluateLinkedInFailSafe();
+    refreshGeminiPrompt();
+  }
+
+  linkedinToggle.addEventListener('change', syncLinkedInMode);
+
+  fastTrackLinkedInUrl.addEventListener('input', () => {
+    if (socialLinkedIn && !socialLinkedIn.value) {
+      socialLinkedIn.value = fastTrackLinkedInUrl.value;
+    }
+    evaluateLinkedInFailSafe();
+    refreshGeminiPrompt();
+  });
+
+  fastTrackPastedProfile.addEventListener('input', () => {
+    evaluateLinkedInFailSafe();
+    refreshGeminiPrompt();
+  });
+
+  fastTrackResumePdf.addEventListener('change', () => {
+    checkTotalUploadSize();
+    evaluateLinkedInFailSafe();
+    refreshGeminiPrompt();
   });
 
   /* ==========================================================================
-     4. Interactive Color Palette Picker & Live Mini-Preview
+     5. Interactive Color Palette Picker & Live Mini-Preview
      ========================================================================== */
   const presets = {
-    emerald: {
-      bg: '#0B0F19',
-      secondary: '#111827',
-      primary: '#10B981',
-      accent: '#22D3EE',
-      textHeading: '#FFFFFF',
-      textBody: '#CBD5E1',
-      btnText: '#0B0F19'
-    },
-    ivory: {
-      bg: '#FAF8F5',
-      secondary: '#FFFFFF',
-      primary: '#1C1917',
-      accent: '#B45309',
-      textHeading: '#1C1917',
-      textBody: '#44403C',
-      btnText: '#FFFFFF'
-    },
-    navy: {
-      bg: '#0A192F',
-      secondary: '#112240',
-      primary: '#EAB308',
-      accent: '#38BDF8',
-      textHeading: '#F8FAFC',
-      textBody: '#CBD5E1',
-      btnText: '#0A192F'
-    },
-    purple: {
-      bg: '#130E1F',
-      secondary: '#1E1633',
-      primary: '#A855F7',
-      accent: '#F472B6',
-      textHeading: '#FFFFFF',
-      textBody: '#E2E8F0',
-      btnText: '#FFFFFF'
-    }
+    emerald: { bg: '#0B0F19', secondary: '#111827', primary: '#10B981', accent: '#22D3EE' },
+    ivory: { bg: '#FAF8F5', secondary: '#FFFFFF', primary: '#1C1917', accent: '#B45309' },
+    navy: { bg: '#0A192F', secondary: '#112240', primary: '#EAB308', accent: '#38BDF8' },
+    purple: { bg: '#130E1F', secondary: '#1E1633', primary: '#A855F7', accent: '#F472B6' }
   };
 
   const colorBg = document.getElementById('colorBg');
@@ -152,7 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewBtn = document.getElementById('previewBtn');
   const presetBtns = document.querySelectorAll('.preset-btn');
 
-  // Helper to determine legible text contrast for custom hex colors
   function getContrastYIQ(hexcolor) {
     const cleanHex = hexcolor.replace('#', '');
     const r = parseInt(cleanHex.substr(0, 2), 16);
@@ -180,11 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
     previewBody.style.color = getContrastYIQ(sec);
     previewBtn.style.backgroundColor = pri;
     previewBtn.style.color = getContrastYIQ(pri);
+
+    refreshGeminiPrompt();
   }
 
   [colorBg, colorSecondary, colorPrimary, colorAccent].forEach((input) => {
     input.addEventListener('input', () => {
-      // Clear preset highlight when user picks custom colors
       presetBtns.forEach((b) => {
         b.classList.remove('border-2', 'border-emerald-500');
         b.classList.add('border', 'border-slateborder');
@@ -216,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     5. Dynamic Website Sections & Per-Section Image Upload Builder
+     6. Dynamic Website Sections & Per-Section Image Upload Builder
      ========================================================================== */
   const sectionsContainer = document.getElementById('sectionsContainer');
   const addSectionBtn = document.getElementById('addSectionBtn');
@@ -247,10 +358,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const contentInput = block.querySelector('.section-content-input');
       if (contentInput) contentInput.name = `Section_${num}_Content`;
     });
+    refreshGeminiPrompt();
   }
 
   function checkTotalUploadSize() {
-    const allFileInputs = sectionsContainer.querySelectorAll('.section-file-input');
+    const allFileInputs = intakeForm.querySelectorAll('input[type="file"]');
     let totalBytes = 0;
 
     allFileInputs.forEach((input) => {
@@ -261,17 +373,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const nineMB = 9 * 1024 * 1024;
-    if (totalBytes > nineMB) {
+    if (totalBytes > 9 * 1024 * 1024) {
       fileSizeWarning.classList.remove('hidden');
     } else {
       fileSizeWarning.classList.add('hidden');
     }
   }
 
-  function attachFilePreviewListener(block) {
+  function attachSectionListeners(block) {
     const fileInput = block.querySelector('.section-file-input');
     const previewGrid = block.querySelector('.image-preview-grid');
+    const titleInput = block.querySelector('.section-title-input');
+    const contentInput = block.querySelector('.section-content-input');
+
+    [titleInput, contentInput].forEach((el) => {
+      el.addEventListener('input', () => {
+        evaluateLinkedInFailSafe();
+        refreshGeminiPrompt();
+      });
+    });
 
     fileInput.addEventListener('change', () => {
       previewGrid.innerHTML = '';
@@ -281,6 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
         previewGrid.classList.add('hidden');
         previewGrid.classList.remove('grid');
         checkTotalUploadSize();
+        refreshGeminiPrompt();
         return;
       }
 
@@ -293,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const thumbWrapper = document.createElement('div');
-          thumbWrapper.className = 'relative rounded-lg overflow-hidden border border-slateborder bg-slatecard aspect-square group';
+          thumbWrapper.className = 'relative rounded-lg overflow-hidden border border-slateborder bg-slatecard aspect-square';
 
           const img = document.createElement('img');
           img.src = e.target.result;
@@ -312,16 +433,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       checkTotalUploadSize();
+      refreshGeminiPrompt();
     });
   }
 
-  // Initialize listener on Section #1
   const initialSection = sectionsContainer.querySelector('.section-block');
   if (initialSection) {
-    attachFilePreviewListener(initialSection);
+    attachSectionListeners(initialSection);
   }
 
-  // Add New Section Handler
   addSectionBtn.addEventListener('click', () => {
     const currentCount = sectionsContainer.querySelectorAll('.section-block').length;
     const nextNum = currentCount + 1;
@@ -364,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     sectionsContainer.appendChild(newBlock);
-    attachFilePreviewListener(newBlock);
+    attachSectionListeners(newBlock);
 
     const removeBtn = newBlock.querySelector('.remove-section-btn');
     removeBtn.addEventListener('click', () => {
@@ -372,16 +492,20 @@ document.addEventListener('DOMContentLoaded', () => {
       reindexSections();
       checkTotalUploadSize();
     });
+
+    refreshGeminiPrompt();
   });
 
   /* ==========================================================================
-     6. Dynamic Email Subject Line & Client-Side JSON Brief Export Fallback
+     7. Auto-Generated Gemini Master Build Prompt + JSON Export + Form Submit
      ========================================================================== */
-  const intakeForm = document.getElementById('projectIntakeForm');
+  const geminiPromptPreview = document.getElementById('geminiPromptPreview');
+  const hiddenGeminiPrompt = document.getElementById('hiddenGeminiPrompt');
   const formSubject = document.getElementById('formSubject');
   const downloadJsonBtn = document.getElementById('downloadJsonBtn');
 
   function collectProjectBriefObject() {
+    const failSafeState = evaluateLinkedInFailSafe();
     const sections = [];
     sectionsContainer.querySelectorAll('.section-block').forEach((block, idx) => {
       const title = block.querySelector('.section-title-input')?.value || '';
@@ -400,6 +524,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    const resumeFiles = Array.from(fastTrackResumePdf?.files || []).map((f) => ({
+      fileName: f.name,
+      fileSizeKB: Math.round(f.size / 1024),
+      fileType: f.type
+    }));
+
     return {
       submittedAt: new Date().toISOString(),
       studio: 'CJD Web Studio',
@@ -409,11 +539,27 @@ document.addEventListener('DOMContentLoaded', () => {
         phone: document.getElementById('clientPhone').value,
         brandOrPortfolioName: document.getElementById('brandName').value
       },
+      linkedinFastTrack: {
+        enabled: linkedinToggle.checked,
+        profileUrl: fastTrackLinkedInUrl.value,
+        failSafeAlert: failSafeState.statusMessage,
+        attachedResumeFiles: resumeFiles,
+        pastedProfileText: fastTrackPastedProfile.value
+      },
       packageAndDomain: {
         selectedPackage: packageSelect.value,
         projectGoal: projectGoal.value,
         domainName: document.getElementById('domainName').value,
         domainSetupPlan: domainPlan.value
+      },
+      designAndLongevity: {
+        visualAesthetic: document.getElementById('designVibe').value,
+        typography: document.getElementById('fontPreference').value,
+        layoutStructure: document.getElementById('siteStructure').value,
+        targetAudience: document.getElementById('targetAudience').value,
+        primaryVisitorCta: document.getElementById('primaryCtaAction').value,
+        seoKeywordsAndCity: document.getElementById('seoKeywords').value,
+        longevityPlan: document.getElementById('longevityPlan').value
       },
       brandPalette: {
         background: colorBg.value,
@@ -425,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
       publicContactAndSocials: {
         displayContact: document.getElementById('publicContactEmail').value,
         location: document.getElementById('publicLocation').value,
-        linkedIn: document.getElementById('socialLinkedIn').value,
+        linkedIn: socialLinkedIn.value || fastTrackLinkedInUrl.value,
         githubOrPortfolio: document.getElementById('socialGitHub').value,
         instagram: document.getElementById('socialInstagram').value,
         xTwitter: document.getElementById('socialX').value,
@@ -436,16 +582,92 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // Update hidden email subject line before native multipart/form-data submit
-  intakeForm.addEventListener('submit', () => {
-    const clientNameVal = document.getElementById('clientName').value.trim() || 'New Client';
-    const pkgVal = packageSelect.value;
-    formSubject.value = `[CJD Web Studio] ${pkgVal} — ${clientNameVal}`;
+  function buildGeminiEngineeringPrompt(data) {
+    const failSafeState = evaluateLinkedInFailSafe();
+    const sectionLines = data.websiteSections
+      .map((s) => {
+        const imgList = s.attachedImages.length > 0
+          ? s.attachedImages.map((i) => i.fileName).join(', ')
+          : 'None attached';
+        return `  ${s.sectionNumber}. [${s.title || 'Untitled Section'}]\n     - Copy/Details: ${s.content || '(Auto-populate from LinkedIn / attached resume)'}\n     - Attached Assets: ${imgList}`;
+      })
+      .join('\n');
+
+    const linkedinInstructionBlock = data.linkedinFastTrack.enabled
+      ? `\n### LINKEDIN AUTO-EXTRACTION DIRECTIVE (FAST-TRACK ENABLED)\n- Primary Source LinkedIn URL: ${data.linkedinFastTrack.profileUrl || 'Not provided'}\n- Fail-Safe Status: ${failSafeState.statusMessage}\n- Attached Resume/CV File(s): ${data.linkedinFastTrack.attachedResumeFiles.length > 0 ? data.linkedinFastTrack.attachedResumeFiles.map((f) => f.fileName).join(', ') : 'None attached'}\n- Instruction: Review the client's LinkedIn profile URL (and attached resume/pasted text below) to automatically extract and structure their Hero Headline, Professional Summary/About, Work Experience timeline, Education, Certifications, Featured Projects, and Technical/Core Skills into polished, recruiter-ready website sections.\n- Manual Copy Fail-Safe: ${failSafeState.needsManualCheck ? 'If LinkedIn blocks automated access or requires sign-in, pause extraction and prompt Christopher to open the URL in a browser, copy the profile text (Ctrl+A / Ctrl+C), and paste it here.' : 'Backup resume/profile content is already available above.'}\n- Pasted LinkedIn Profile Text:\n${data.linkedinFastTrack.pastedProfileText ? data.linkedinFastTrack.pastedProfileText : '(None pasted — inspect LinkedIn URL or attached resume file)'}\n`
+      : '';
+
+    return `Act as a Senior Full-Stack Web Developer and UI/UX Architect. Build a complete, production-ready, accessible, and SEO-optimized website repository for "${data.client.brandOrPortfolioName || '[Client Brand Name]'}" (${data.packageAndDomain.projectGoal}).
+${linkedinInstructionBlock}
+### 1. Project Scope & Target Audience
+- Service Tier: ${data.packageAndDomain.selectedPackage}
+- Domain Target: ${data.packageAndDomain.domainName || 'TBD'} (${data.packageAndDomain.domainSetupPlan})
+- Target Audience: ${data.designAndLongevity.targetAudience || 'Recruiters, hiring managers, & prospective clients'}
+- Primary Conversion Goal (#1 CTA): ${data.designAndLongevity.primaryVisitorCta}
+- Local/Niche SEO Keywords: ${data.designAndLongevity.seoKeywordsAndCity || 'N/A'}
+
+### 2. Visual System, Typography & Color Palette
+- Aesthetic Direction: ${data.designAndLongevity.visualAesthetic}
+- Typography Pairing: ${data.designAndLongevity.typography}
+- Layout Architecture: ${data.designAndLongevity.layoutStructure}
+- Exact Hex Palette:
+  * Background: ${data.brandPalette.background}
+  * Surface / Cards: ${data.brandPalette.secondarySurface}
+  * Primary Brand: ${data.brandPalette.primaryBrand}
+  * Accent Highlight: ${data.brandPalette.accentHighlight}
+
+### 3. Additional Custom Page Sections & Assets
+${sectionLines}
+
+### 4. Public Contact & Social Integrations
+- Display Contact: ${data.publicContactAndSocials.displayContact || data.client.email || 'TBD'}
+- Location: ${data.publicContactAndSocials.location || 'N/A'}
+- LinkedIn: ${data.publicContactAndSocials.linkedIn || 'N/A'}
+- GitHub/Portfolio: ${data.publicContactAndSocials.githubOrPortfolio || 'N/A'}
+- Instagram: ${data.publicContactAndSocials.instagram || 'N/A'}
+- X/Twitter: ${data.publicContactAndSocials.xTwitter || 'N/A'}
+- TikTok: ${data.publicContactAndSocials.tiktok || 'N/A'}
+- YouTube/Booking: ${data.publicContactAndSocials.youtubeOrOther || 'N/A'}
+- Additional Client Notes: ${data.additionalNotes || 'None'}
+
+### 5. Longevity, Maintainability & Code Quality Standards
+- Upkeep Strategy: ${data.designAndLongevity.longevityPlan}
+- Technical Requirements:
+  1. Deliver semantic HTML5, responsive Tailwind CSS, and clean modular Vanilla JS (zero build-step lock-in so it deploys cleanly to GitHub Pages, Vercel, or Netlify).
+  2. Store repeatable items (experience entries, services, portfolio cards, skills, testimonials, social links) in a clean, well-commented JavaScript configuration object (js/site-data.js) so future $35–$70 content updates take minutes without touching layout HTML.
+  3. Include complete SEO meta tags, Open Graph social preview tags, accessible ARIA labels, WCAG AA contrast compliance, lazy-loaded images, and a clear README.md with deployment steps.`;
+  }
+
+  function refreshGeminiPrompt() {
+    const brief = collectProjectBriefObject();
+    const promptText = buildGeminiEngineeringPrompt(brief);
+    if (geminiPromptPreview) geminiPromptPreview.textContent = promptText;
+    if (hiddenGeminiPrompt) hiddenGeminiPrompt.value = promptText;
+  }
+
+  intakeForm.querySelectorAll('input, select, textarea').forEach((field) => {
+    field.addEventListener('input', refreshGeminiPrompt);
+    field.addEventListener('change', refreshGeminiPrompt);
   });
 
-  // Download JSON Brief Fallback
+  evaluateLinkedInFailSafe();
+  refreshGeminiPrompt();
+
+  intakeForm.addEventListener('submit', () => {
+    const failSafeState = evaluateLinkedInFailSafe();
+    refreshGeminiPrompt();
+    const clientNameVal = document.getElementById('clientName').value.trim() || 'New Client';
+    const pkgVal = packageSelect.value;
+    const fastTrackTag = linkedinToggle.checked
+      ? (failSafeState.needsManualCheck ? ' [LinkedIn Fast-Track — MANUAL LINKEDIN CHECK NEEDED]' : ' [LinkedIn Fast-Track]')
+      : '';
+    formSubject.value = `[CJD Web Studio] ${pkgVal}${fastTrackTag} — ${clientNameVal}`;
+  });
+
   downloadJsonBtn.addEventListener('click', () => {
     const briefData = collectProjectBriefObject();
+    briefData.compiledGeminiBuildPrompt = buildGeminiEngineeringPrompt(briefData);
+
     const jsonString = JSON.stringify(briefData, null, 2);
     const blob = new Blob([jsonString], { type: 'application/json' });
     const url = URL.createObjectURL(blob);

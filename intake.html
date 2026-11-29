@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Your Project | CJD Web Studio Client Onboarding</title>
+  <meta name="description" content="Complete your custom website or update brief for CJD Web Studio. Customize your color palette, typography, page sections, or fast-track with your LinkedIn profile." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0F19',
+            slatecard: '#111827',
+            slateborder: '#1F2937',
+            emerald: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            cyan: {
+              400: '#22D3EE',
+              500: '#06B6D4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- Minimal Distraction-Free Onboarding Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/90 border-b border-slateborder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-obsidian font-display font-extrabold text-sm tracking-tight">
+          CJD
+        </div>
+        <div>
+          <span class="font-display font-bold text-white tracking-tight text-lg">CJD Web Studio</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            Client Intake Portal
+          </span>
+        </div>
+      </a>
+
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-emerald-400 border border-slateborder hover:border-emerald-500/40 px-3.5 py-2 rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Back to Pricing &amp; Portfolio</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Intro & Live Estimate Bar -->
+  <section class="pt-10 pb-6 border-b border-slateborder bg-slatecard/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Step-by-Step Project Blueprint</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+            Design Your Website Brief
+          </h1>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
+            Fill out your goals, visual preferences, and sections below—or use <strong class="text-emerald-400">LinkedIn Fast-Track</strong> to build your portfolio directly from your profile. <strong class="text-slate-200">No payment is collected today.</strong>
+          </p>
+        </div>
+
+        <!-- Live Estimate Summary Pill -->
+        <div class="bg-obsidian border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shrink-0 min-w-[250px] shadow-lg shadow-emerald-500/5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Estimated Studio Total</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="liveEstimatePrice" class="font-display font-extrabold text-3xl text-emerald-400">$349</span>
+            <span class="text-xs text-slate-400">one-time</span>
+          </div>
+          <div id="liveEstimateNote" class="text-[11px] text-slate-400 mt-1">
+            Includes FREE Domain DNS Setup
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Intake Form -->
+  <main class="py-12 lg:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- IMPORTANT: Replace YOUR_EMAIL_HERE@example.com with your real email address -->
+      <form id="projectIntakeForm"
+            action="https://formsubmit.co/YOUR_EMAIL_HERE@example.com"
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-10 bg-slatecard border border-slateborder rounded-2xl p-6 sm:p-10 shadow-2xl">
+
+        <!-- FormSubmit Hidden Config + Fail-Safe + Auto-Generated Gemini Build Prompt (Invisible to Client) -->
+        <input type="hidden" name="_subject" id="formSubject" value="New Website Project Brief — CJD Web Studio" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="LinkedIn_Manual_Fallback_Alert" id="hiddenLinkedInFallback" value="Not Applicable" />
+        <input type="hidden" name="Auto_Generated_Gemini_Prompt" id="hiddenGeminiPrompt" value="" />
+        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <!-- ================================================================
+             STEP 1: Client, Package & Domain Details
+             ================================================================ -->
+        <div class="space-y-6 pb-8 border-b border-slateborder">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-display font-extrabold text-sm flex items-center justify-center">1</span>
+            <h2 class="font-display font-bold text-xl text-white">Client, Package &amp; Domain Setup</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Full Name *</label>
+              <input type="text" id="clientName" name="Client_Name" required placeholder="e.g., Jordan Taylor"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="clientEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Email Address *</label>
+              <input type="email" id="clientEmail" name="Client_Email" required placeholder="jordan@example.com"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Phone Number (For Quick Text/Call Updates)</label>
+              <input type="tel" id="clientPhone" name="Client_Phone" placeholder="(555) 234-5678"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="brandName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Business, Brand, or Portfolio Title *</label>
+              <input type="text" id="brandName" name="Brand_Or_Portfolio_Name" required placeholder="e.g., Jordan Taylor Portfolio / Apex Barbershop"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="packageSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Select Package or Update Service *</label>
+              <select id="packageSelect" name="Selected_Package" required
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <optgroup label="New Website Builds (One-Time Flat Rate)">
+                  <option value="Tier 1: Career & Resume Launchpad ($149)" data-price="149" data-free-domain="false">Tier 1: Career &amp; Resume Launchpad — $149</option>
+                  <option value="Tier 2: Small Business & Brand Starter ($349)" data-price="349" data-free-domain="true" selected>Tier 2: Small Business &amp; Brand Starter — $349</option>
+                  <option value="Tier 3: Pro Showcase & Custom Web Build ($699+)" data-price="699" data-free-domain="true">Tier 3: Pro Showcase &amp; Custom Web Build — $699+</option>
+                </optgroup>
+                <optgroup label="Pay-As-You-Go Website Updates ($35 – $70)">
+                  <option value="Update: Quick Content & Photo Refresh ($35)" data-price="35" data-free-domain="true">Update: Quick Content &amp; Photo Refresh — $35</option>
+                  <option value="Update: Section Addition & Layout Adjustment ($50)" data-price="50" data-free-domain="true">Update: Section Addition &amp; Layout Adjustment — $50</option>
+                  <option value="Update: Feature & New Page Expansion ($70)" data-price="70" data-free-domain="true">Update: Feature &amp; New Page Expansion — $70</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label for="projectGoal" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Primary Website Type *</label>
+              <select id="projectGoal" name="Project_Goal" required
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Interactive Resume / Job Search Portfolio">Interactive Resume / Job Search Portfolio</option>
+                <option value="Local Small Business Website">Local Small Business Website</option>
+                <option value="Creative / Personal Brand / Consultant Showcase">Creative / Personal Brand / Consultant Showcase</option>
+                <option value="Data / Analytics / Web App Portfolio">Data / Analytics / Web App Portfolio</option>
+                <option value="Update / Edit My Existing Website">Update / Edit My Existing Website</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- LinkedIn Fast-Track Option for Resume / Portfolio Clients -->
+          <div class="p-5 rounded-xl bg-gradient-to-r from-obsidian to-[#0D211B] border border-emerald-500/40 space-y-4">
+            <label class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input type="checkbox" id="linkedinAutoFillToggle" name="LinkedIn_Fast_Track_Enabled" value="Yes"
+                     class="mt-1 w-5 h-5 rounded border-slateborder bg-slatecard text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display font-bold text-sm sm:text-base text-white">LinkedIn Fast-Track (Auto-Populate My Resume/Portfolio)</span>
+                  <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Saves Time
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  Just want to share your LinkedIn profile instead of typing out every section? Check this box to pull your work history, education, skills, and bio directly from LinkedIn.
+                </p>
+              </div>
+            </label>
+
+            <!-- Conditional LinkedIn Fast-Track Panel -->
+            <div id="linkedinFastTrackPanel" class="hidden pt-3 border-t border-emerald-500/20 space-y-4 animate-section-in">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fastTrackLinkedInUrl" class="block text-xs font-semibold text-emerald-300 mb-1.5">Your LinkedIn Profile URL *</label>
+                  <input type="url" id="fastTrackLinkedInUrl" name="FastTrack_LinkedIn_URL" placeholder="https://www.linkedin.com/in/your-profile"
+                         class="w-full px-3.5 py-2.5 rounded-lg bg-slatecard border border-emerald-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 text-sm" />
+                  <p id="linkedinFallbackStatus" class="mt-1.5 text-[11px] font-mono text-amber-300"></p>
+                </div>
+
+                <div>
+                  <label for="fastTrackResumePdf" class="block text-xs font-semibold text-slate-300 mb-1.5">Optional: Upload LinkedIn PDF or Resume (Recommended)</label>
+                  <input type="file" id="fastTrackResumePdf" name="FastTrack_Resume_Document" accept=".pdf,.doc,.docx,image/*"
+                         class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30 cursor-pointer bg-slatecard border border-slateborder rounded-lg p-1" />
+                </div>
+              </div>
+
+              <div>
+                <label for="fastTrackPastedProfile" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Optional: Copy &amp; Paste Your LinkedIn "About" &amp; "Experience" Text <span class="text-slate-400 font-normal">(Ensures 100% accuracy if your LinkedIn is set to private)</span>
+                </label>
+                <textarea id="fastTrackPastedProfile" name="FastTrack_Pasted_LinkedIn_Text" rows="3"
+                          placeholder="Tip: Open your LinkedIn profile, press Ctrl+A then Ctrl+C, and paste here—or leave blank and we will check your link (and manually copy it if restricted)."
+                          class="w-full px-3.5 py-2.5 rounded-lg bg-slatecard border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain Setup -->
+          <div class="p-5 rounded-xl bg-obsidian border border-slateborder space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="domainName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Desired or Existing Domain Name</label>
+                <input type="text" id="domainName" name="Domain_Name" placeholder="e.g., jordantaylor.com (or existing URL)"
+                       class="w-full px-4 py-2.5 rounded-lg bg-slatecard border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+              </div>
+
+              <div>
+                <label for="domainPlan" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Domain Setup Preference</label>
+                <select id="domainPlan" name="Domain_Setup_Plan"
+                        class="w-full px-4 py-2.5 rounded-lg bg-slatecard border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                  <option value="Need help buying & connecting new domain (+$25 or FREE w/ Tier 2+)" data-addon="25">Need help buying &amp; connecting a new domain (+$25 or FREE w/ Tier 2+)</option>
+                  <option value="Already own a domain and need DNS connected (+$25 or FREE w/ Tier 2+)" data-addon="25">I already own a domain and need it connected</option>
+                  <option value="Use free subdomain for now ($0)" data-addon="0">Use a free subdomain for now ($0)</option>
+                  <option value="Existing live site (Requesting an update)" data-addon="0">Existing live site (Requesting an update)</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400">
+              Domain Ownership Guarantee: Domains are registered in your own name (~$11–$15/yr paid directly to Porkbun or Cloudflare) so you keep 100% legal ownership forever.
+            </p>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 2: Design Style, Typography & Color Palette
+             ================================================================ -->
+        <div class="space-y-6 pb-8 border-b border-slateborder">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-display font-extrabold text-sm flex items-center justify-center">2</span>
+              <h2 class="font-display font-bold text-xl text-white">Visual Style, Typography &amp; Color Palette</h2>
+            </div>
+            <span class="text-xs text-slate-400">Shapes layout, fonts, and live preview</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="designVibe" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Visual Aesthetic Style</label>
+              <select id="designVibe" name="Design_Aesthetic_Style"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Modern Dark-Mode Tech / Executive">Modern Dark-Mode Tech / Executive</option>
+                <option value="Clean Bright & Minimalist Editorial">Clean Bright &amp; Minimalist Editorial</option>
+                <option value="Bold High-Contrast Local Business">Bold High-Contrast Local Business</option>
+                <option value="Luxury Boutique / Warm Neutral">Luxury Boutique / Warm Neutral</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fontPreference" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Typography / Font Mood</label>
+              <select id="fontPreference" name="Typography_Preference"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Modern Geometric Sans (Inter + Plus Jakarta Sans)">Modern Clean Sans (Tech &amp; Business)</option>
+                <option value="Editorial Serif + Sans (Playfair Display + Inter)">Editorial Serif + Sans (Luxury &amp; Law/Consulting)</option>
+                <option value="Technical & Developer (Space Grotesk + JetBrains Mono)">Technical &amp; Developer (Engineering &amp; Data)</option>
+                <option value="Bold Display Headlines (Montserrat + Open Sans)">Bold Display Headlines (Fitness, Trades &amp; Retail)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="siteStructure" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Preferred Site Layout</label>
+              <select id="siteStructure" name="Preferred_Layout_Structure"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Single-Page Smooth Scroll (Fast & Recruiter-Friendly)">Single-Page Smooth Scroll</option>
+                <option value="Multi-Page Navigation (Home, About, Services, Contact)">Multi-Page Navigation (Separate Pages)</option>
+                <option value="Filterable Portfolio Grid + Case Study Modals">Filterable Portfolio Grid + Modals</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Curated Presets -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2.5">Quick-Select Curated Palettes</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="palettePresets">
+              <button type="button" data-preset="emerald"
+                      class="preset-btn active text-left p-3 rounded-xl bg-obsidian border-2 border-emerald-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#0B0F19"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#111827"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#10B981"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#22D3EE"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Executive Dark &amp; Emerald</div>
+              </button>
+
+              <button type="button" data-preset="ivory"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FAF8F5"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#FFFFFF"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#1C1917"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#B45309"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Minimalist Editorial Ivory</div>
+              </button>
+
+              <button type="button" data-preset="navy"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#0A192F"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#112240"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#EAB308"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#38BDF8"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Corporate Navy &amp; Gold</div>
+              </button>
+
+              <button type="button" data-preset="purple"
+                      class="preset-btn text-left p-3 rounded-xl bg-obsidian border border-slateborder hover:border-slate-500 transition-all">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#130E1F"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#1E1633"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#A855F7"></span>
+                  <span class="w-4 h-4 rounded-full border border-white/20" style="background:#F472B6"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Modern Tech Purple</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Color Swatches + Live Mini Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-obsidian border border-slateborder">
+                <label for="colorBg" class="block text-[11px] font-mono text-slate-400 mb-1.5">Background</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="colorBg" name="Color_Background" value="#0B0F19" class="w-9 h-9 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="hexBg" class="text-xs font-mono text-white">#0B0F19</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-obsidian border border-slateborder">
+                <label for="colorSecondary" class="block text-[11px] font-mono text-slate-400 mb-1.5">Surface / Card</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="colorSecondary" name="Color_Secondary_Surface" value="#111827" class="w-9 h-9 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="hexSecondary" class="text-xs font-mono text-white">#111827</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-obsidian border border-slateborder">
+                <label for="colorPrimary" class="block text-[11px] font-mono text-slate-400 mb-1.5">Primary Brand</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="colorPrimary" name="Color_Primary" value="#10B981" class="w-9 h-9 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="hexPrimary" class="text-xs font-mono text-white">#10B981</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-obsidian border border-slateborder">
+                <label for="colorAccent" class="block text-[11px] font-mono text-slate-400 mb-1.5">Accent Highlight</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="colorAccent" name="Color_Accent" value="#22D3EE" class="w-9 h-9 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="hexAccent" class="text-xs font-mono text-white">#22D3EE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Mini Preview Card -->
+            <div class="lg:col-span-5">
+              <div id="paletteLivePreview" class="rounded-xl p-4 border border-slateborder transition-colors duration-200" style="background-color: #0B0F19;">
+                <div class="text-[10px] font-mono uppercase tracking-wider mb-2 opacity-75" id="previewTag" style="color: #22D3EE;">
+                  Live Palette Preview
+                </div>
+                <div id="previewInnerCard" class="rounded-lg p-3.5 transition-colors duration-200" style="background-color: #111827;">
+                  <div id="previewHeading" class="font-display font-bold text-sm" style="color: #FFFFFF;">Your Brand Headline</div>
+                  <p id="previewBody" class="text-xs mt-1 opacity-80" style="color: #CBD5E1;">This card updates live as you adjust your swatches.</p>
+                  <span id="previewBtn" class="inline-block mt-3 px-3 py-1 rounded text-xs font-bold" style="background-color: #10B981; color: #0B0F19;">
+                    Primary CTA Button
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 3: Conversions, SEO & Long-Term Maintainability
+             ================================================================ -->
+        <div class="space-y-6 pb-8 border-b border-slateborder">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-display font-extrabold text-sm flex items-center justify-center">3</span>
+            <div>
+              <h2 class="font-display font-bold text-xl text-white">Audience, Conversions &amp; Long-Term Upkeep</h2>
+              <p class="text-xs text-slate-400">Helps structure your site so it brings results on day one and stays easy to maintain for years.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="targetAudience" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Who Is Your Target Visitor? *</label>
+              <input type="text" id="targetAudience" name="Target_Audience" required placeholder="e.g., Tech recruiters & hiring managers / Local homeowners in Maryland"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="primaryCtaAction" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">#1 Action Visitors Should Take *</label>
+              <select id="primaryCtaAction" name="Primary_Visitor_CTA" required
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Download Resume / Schedule an Interview">Download Resume / Schedule an Interview</option>
+                <option value="Submit a Quote / Contact Form">Submit a Quote / Contact Form</option>
+                <option value="Book an Appointment (Calendly / Booksy / Square)">Book an Appointment (External Booking Link)</option>
+                <option value="Call or Text Business Phone Directly">Call or Text Business Phone Directly</option>
+                <option value="Explore Portfolio Projects / Case Studies">Explore Portfolio Projects / Case Studies</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="seoKeywords" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">SEO Search Terms &amp; City (Optional)</label>
+              <input type="text" id="seoKeywords" name="SEO_Keywords_And_City" placeholder="e.g., Data Analyst Bowie MD, Custom Barber Bowie, UX Designer"
+                     class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="longevityPlan" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Future Update &amp; Longevity Preference</label>
+              <select id="longevityPlan" name="Longevity_Maintenance_Plan"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slateborder text-white focus:outline-none focus:border-emerald-500 text-sm">
+                <option value="Pay-As-You-Go Updates ($35-$70 only when needed)">Pay-As-You-Go Updates ($35–$70 only when needed)</option>
+                <option value="Structure content in clean JSON/data config for easy future edits">Organize text/projects in a clean config file for fast future updates</option>
+                <option value="Full GitHub repository handoff so my team can self-manage">Full GitHub repository handoff so I/my team can self-manage</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 4: Dynamic Website Sections & Per-Section Image Upload Builder
+             ================================================================ -->
+        <div class="space-y-6 pb-8 border-b border-slateborder">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-display font-extrabold text-sm flex items-center justify-center">4</span>
+              <div>
+                <h2 class="font-display font-bold text-xl text-white">Website Sections &amp; Media Builder</h2>
+                <p id="sectionsHelperText" class="text-xs text-slate-400">
+                  Add every section you want built (or edited) and attach photos/logos directly to each section.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" id="addSectionBtn"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian border border-emerald-500/30 font-semibold text-xs transition-all shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>Add Another Website Section</span>
+            </button>
+          </div>
+
+          <div id="sectionsContainer" class="space-y-5">
+            <!-- Initial Section Block #1 -->
+            <div class="section-block bg-obsidian border border-slateborder rounded-xl p-5 space-y-4" data-section-index="1">
+              <div class="flex items-center justify-between">
+                <span class="section-badge text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Section #1</span>
+                <span class="text-[11px] text-slate-500 font-mono">Primary Hero / Intro</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title / Topic <span class="section-required-mark">*</span></label>
+                  <input type="text" name="Section_1_Title" required value="Hero / Introduction" placeholder="e.g., Hero, About Me, Services, Work Experience"
+                         class="section-title-input w-full px-3.5 py-2.5 rounded-lg bg-slatecard border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Attach Images / Headshot / Logos for This Section</label>
+                  <input type="file" name="Section_1_Images" accept="image/*" multiple
+                         class="section-file-input block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/15 file:text-emerald-400 hover:file:bg-emerald-500/25 cursor-pointer bg-slatecard border border-slateborder rounded-lg p-1" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Text / Information to Include <span class="section-required-mark">*</span></label>
+                <textarea id="section1Content" name="Section_1_Content" rows="3" required placeholder="Write the headline, bio, bullet points, or exact text changes you want displayed in this section..."
+                          class="section-content-input w-full px-3.5 py-2.5 rounded-lg bg-slatecard border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm"></textarea>
+              </div>
+
+              <div class="image-preview-grid hidden grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 5: Public Contact, Social Media & Inspiration Links
+             ================================================================ -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-display font-extrabold text-sm flex items-center justify-center">5</span>
+            <div>
+              <h2 class="font-display font-bold text-xl text-white">Public Contact &amp; Social Media Links</h2>
+              <p class="text-xs text-slate-400">Links and public contact info to display on your finished site.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="publicContactEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Public Display Email &amp; Business Phone</label>
+              <input type="text" id="publicContactEmail" name="Public_Display_Contact" placeholder="e.g., contact@yourdomain.com | (555) 987-6543"
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+
+            <div>
+              <label for="publicLocation" class="block text-xs font-semibold text-slate-300 mb-1.5">City / Location (Optional for Maps/Footer)</label>
+              <input type="text" id="publicLocation" name="Public_Location" placeholder="e.g., Bowie, MD / Washington, D.C. / Remote"
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="socialLinkedIn" class="block text-xs font-mono text-slate-400 mb-1">LinkedIn URL</label>
+              <input type="url" id="socialLinkedIn" name="Social_LinkedIn" placeholder="https://linkedin.com/in/..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+            <div>
+              <label for="socialGitHub" class="block text-xs font-mono text-slate-400 mb-1">GitHub / Portfolio URL</label>
+              <input type="url" id="socialGitHub" name="Social_GitHub" placeholder="https://github.com/..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+            <div>
+              <label for="socialInstagram" class="block text-xs font-mono text-slate-400 mb-1">Instagram URL</label>
+              <input type="url" id="socialInstagram" name="Social_Instagram" placeholder="https://instagram.com/..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+            <div>
+              <label for="socialX" class="block text-xs font-mono text-slate-400 mb-1">X / Twitter URL</label>
+              <input type="url" id="socialX" name="Social_X_Twitter" placeholder="https://x.com/..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+            <div>
+              <label for="socialTikTok" class="block text-xs font-mono text-slate-400 mb-1">TikTok URL</label>
+              <input type="url" id="socialTikTok" name="Social_TikTok" placeholder="https://tiktok.com/@..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+            <div>
+              <label for="socialYouTube" class="block text-xs font-mono text-slate-400 mb-1">YouTube / Booking Link</label>
+              <input type="url" id="socialYouTube" name="Social_YouTube_Other" placeholder="https://youtube.com/@..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label for="additionalNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Reference Websites, Extra Links, or Special Requests</label>
+            <textarea id="additionalNotes" name="Additional_Notes" rows="2" placeholder="Paste any websites whose layout you admire, or share your target launch date..."
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-slateborder text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm"></textarea>
+          </div>
+        </div>
+
+        <!-- Hidden Internal Spec Container (Invisible to Clients; Sent Silently in Email & JSON) -->
+        <div class="hidden space-y-4">
+          <pre id="geminiPromptPreview"></pre>
+        </div>
+
+        <!-- Upload Size Notice + Submit & JSON Export Actions -->
+        <div class="pt-4 border-t border-slateborder space-y-4">
+          <div id="fileSizeWarning" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">
+            <strong>Heads up:</strong> Total attached files exceed 9 MB. Standard email submission supports up to 10 MB total—please click <strong>"Download JSON Brief"</strong> below and share large media folders via Google Drive alongside your submission.
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <button type="button" id="downloadJsonBtn"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-obsidian hover:bg-slate-800 text-slate-200 border border-slateborder font-semibold text-sm transition-colors">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download JSON Brief (Backup)</span>
+            </button>
+
+            <button type="submit" id="submitFormBtn"
+                    class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-sm sm:text-base transition-all shadow-xl shadow-emerald-500/20">
+              <span>Submit Project Brief</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-500 text-center sm:text-right">
+            Directly delivered to Christopher J. Donalds &bull; Expect a personal reply within 24 hours.
+          </p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slatecard border-t border-slateborder py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-400">
+        &copy; CJD Web Studio &bull; Architected &amp; Developed by Christopher J. Donalds
+      </div>
+      <a href="index.html" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+        &larr; Return to Main Studio Page
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
