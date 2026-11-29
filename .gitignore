@@ -1,0 +1,14 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & Environment
+*.log
+.env
+.env.local
+
+# Node / Build Artifacts (if added later)
+node_modules/
+dist/
